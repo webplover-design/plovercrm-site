@@ -1,0 +1,230 @@
+<!doctype html><html lang="en"><head>
+
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>WPForms CRM Integration for WordPress | PloverCRM</title><meta name="description" content="Connect WPForms to PloverCRM in WordPress. Map contact fields, assign leads to teammates and schedule callbacks from your phone. See how to test your first entry.">
+
+
+<link rel="canonical" href="https://plovercrm.com/integrations/wpforms/"><link rel="stylesheet" href="/brand.css"><script defer src="/brand.js"></script><link rel="stylesheet" href="/wordpress.css"><script defer src="/integrations/fluent-forms/page.js"></script><link rel="stylesheet" href="/integrations/directory.css"><link rel="icon" href="/integrations/fluent-forms/app.webp"><link rel="stylesheet" href="/integrations/fluent-forms/follow.css"><link rel="stylesheet" href="/integrations/wpforms/comparison.css"><link rel="stylesheet" href="/integrations/wpforms/experience.css"><script src="/integrations/wpforms/experience.js" defer></script></head>
+<body class="wp"><div class="sky wf-sky"><header class="mast wrap"><a class="mark" href="/"><img src="/integrations/fluent-forms/plovercrm.webp" width="110" height="43" alt="PloverCRM"></a><nav aria-label="Main"><a href="/">Home</a><a href="/integrations/">Integrations</a><a href="/plovercrm-vs-hubspot/">Compare</a><a href="https://plovercrm.com/pricing/">Pricing</a><a href="https://plovercrm.com/docs/">Documentation</a></nav><a class="pv-pill signin" href="https://account.plovercrm.com/sign-in">Sign in</a><a class="pv-pill go" href="https://account.plovercrm.com/sign-up">Get PloverCRM</a><button aria-expanded="false">Menu</button></header>
+
+<div class="wrap opening wf-start">
+ <div class="wf-copy">
+  <div class="wf-pair"><img src="/assets/11adf2084b76b521ff31.png" width="24" height="24" alt="">WPForms <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg><img src="/integrations/fluent-forms/app.webp" width="22" height="22" alt="">PloverCRM</div>
+  <h1>Every entry.<br><em>Followed up.</em></h1>
+  <p>Turn WPForms entries into leads in PloverCRM. See what each customer asked for, assign the right person and set a reminder to follow up from your phone.</p>
+  <div class="actions"><a class="pv-pill go" href="https://account.plovercrm.com/sign-up">Start 30-Day Free Trial</a><a class="pv-pill" href="https://demo.plovercrm.com/"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.4"/><path d="m10 8.5 5.5 3.5-5.5 3.5z" fill="currentColor" stroke-width=".9"/></svg>View live demo</a></div>
+  <ul class="wf-facts">
+   <li><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></svg>No credit card</li>
+   <li><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5l8-3Z M8.5 11.8l2.4 2.5 4.9-5.2"/></svg>Self-hosted</li>
+   <li><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18.5h2"/></svg>iOS &amp; Android</li>
+  </ul>
+ </div>
+ <button class="visual wf-preview" type="button" aria-haspopup="dialog" aria-controls="wf-gallery" aria-label="View 16 PloverCRM mobile app screens">
+  <img fetchpriority="high" class="mock" src="/integrations/wpforms/lead-preview.webp" width="2025" height="1929" alt="Abigail Kelly’s WPForms callback request, her PloverCRM mobile lead record and a reminder to call at 6:15 pm">
+  <span class="wf-gallery-link"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3.5" width="10" height="17" rx="2.7"/><path d="M5.5 6.5v11M22 6.5v11"/></svg>View 16 app screens</span>
+ </button>
+</div></div>
+<dialog aria-label="Enlarged product visual"><button aria-label="Close preview">×</button><img src="/integrations/wpforms/connection.webp" alt="Example WPForms callback request and the matching lead in the PloverCRM app" width="1550" height="1147"></dialog>
+
+<dialog class="wf-dialog" id="wf-gallery" aria-labelledby="gallery-title">
+ <div class="wf-dialog-head">
+  <div><small>PloverCRM mobile</small><h2 id="gallery-title">Lead details</h2></div>
+  <button class="wf-close" autofocus aria-label="Close app gallery"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+ </div>
+ <div class="wf-photo">
+  <img data-slide alt="PloverCRM mobile lead details">
+ </div>
+ <div class="wf-pagination">
+  <button type="button" data-step="-1">Previous</button>
+  <span aria-live="polite" aria-atomic="true">1 of 16</span>
+  <button type="button" data-step="1">Next</button>
+ </div>
+</dialog>
+<dialog class="wf-dialog" id="wf-detail" aria-labelledby="form-name">
+ <div class="wf-dialog-head"><div><small>Sample WPForms entry</small><h2 id="form-name">Contact form</h2></div><button class="wf-close" aria-label="Close form preview" autofocus><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+ <dl id="wf-answers"></dl>
+ <div class="wf-result">
+  <h3><img width="24" height="24" src="/integrations/fluent-forms/app.webp" alt="">PloverCRM lead</h3>
+  <strong></strong>
+  <p></p>
+ </div>
+ <button id="wf-use" class="pv-pill go">Add to sample pipeline</button>
+</dialog>
+<main>
+<section id="pipeline" aria-labelledby="wf-pipeline-title" class="wp-block">
+ <div class="wrap">
+  <div class="wp-heading">
+   <span class="label">Interactive pipeline</span>
+   <h2 id="wf-pipeline-title">From WPForms entry <em>to paying customer.</em></h2>
+   <p id="board-help">Click a lead to move it forward, or drag it to any stage.</p>
+  </div>
+  <div class="wf-demo">
+   <div class="wf-controls">
+    <div class="wf-demo-name"><img src="/integrations/fluent-forms/app.webp" width="26" height="26" alt="PloverCRM">Sample pipeline</div>
+    <div class="wf-tools">
+     <button type="button" id="wf-undo" disabled><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 10l6 6M3 10h10a7 7 0 0 1 7 7v2"/></svg>Undo</button>
+     <button type="button" id="wf-reset"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 1 1 1.8 7.5M3 4v6h6"/></svg>Reset</button>
+    </div>
+   </div>
+   <div class="wf-tabs" role="group" aria-label="Go to a pipeline stage"></div>
+   <div class="wf-track" role="group" aria-label="Sample WPForms leads" aria-describedby="board-help"></div>
+   <div class="wf-announcement" role="status" aria-live="polite" aria-atomic="true"></div>
+   <noscript>Enable JavaScript to try moving leads between stages.</noscript>
+  </div>
+ </div>
+</section>
+
+<section id="templates" aria-labelledby="wf-templates-title" class="wp-block">
+ <div class="wrap">
+  <div class="wp-heading">
+   <span class="label">Template gallery</span>
+   <h2 id="wf-templates-title">Start with a WPForms template.<br><em>Finish in your pipeline.</em></h2>
+   <p>Pick a form to see how its answers appear on a sample lead.</p>
+  </div>
+  <div class="wf-patterns">
+
+   <article class="wf-example" data-kind="contact">
+    <div class="wf-art" aria-hidden="true">
+     <div class="wf-paper">
+      <div class="wf-paper-name"><img alt="" src="/assets/11adf2084b76b521ff31.png" width="24" height="24">Contact us</div>
+      <div class="wf-fields"><i></i><i></i><i class="tall"></i></div>
+      <i class="wf-submit"></i>
+     </div>
+     <div class="wf-symbol"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2.2"/><path d="M5.5 16a3.7 3.7 0 0 1 7 0m2-6h3m-3 4h3"/></svg></div>
+    </div>
+    <div class="wf-about">
+     <h3><button type="button" data-template="0" aria-haspopup="dialog" aria-label="Preview contact form">Contact form<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></h3>
+     <p>Keep the message with the contact details so whoever calls back knows what to ask.</p>
+     <div class="wf-outcome"><img src="/integrations/fluent-forms/app.webp" width="21" height="21" alt="PloverCRM: ">Customer enquiries <span>·</span> New</div>
+    </div>
+   </article>
+   <article class="wf-example" data-kind="quote">
+    <div class="wf-art" aria-hidden="true">
+     <div class="wf-paper">
+      <div class="wf-paper-name"><img alt="" src="/assets/11adf2084b76b521ff31.png" width="24" height="24">Request a quote</div>
+      <div class="wf-fields"><i class="half"></i><i class="half"></i><i class="select"></i><i></i></div>
+      <i class="wf-submit"></i>
+     </div>
+     <div class="wf-symbol"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h9l5 5v13H5z M14 3v6h5M9 12h6m-6 4h4"/></svg></div>
+    </div>
+    <div class="wf-about">
+     <h3><button type="button" data-template="1" aria-haspopup="dialog" aria-label="Preview quote request">Quote request<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></h3>
+     <p>Save the budget and project details so your sales team can prepare an estimate.</p>
+     <div class="wf-outcome"><img src="/integrations/fluent-forms/app.webp" width="21" height="21" alt="PloverCRM: ">Sales <span>·</span> Quote</div>
+    </div>
+   </article>
+   <article class="wf-example" data-kind="calendar">
+    <div class="wf-art" aria-hidden="true">
+     <div class="wf-paper">
+      <div class="wf-paper-name"><img alt="" src="/assets/11adf2084b76b521ff31.png" width="24" height="24">Book an appointment</div>
+      <div class="wf-fields"><i></i><i class="half date"></i><i class="half time"></i><i></i></div>
+      <i class="wf-submit"></i>
+     </div>
+     <div class="wf-symbol"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></svg></div>
+    </div>
+    <div class="wf-about">
+     <h3><button type="button" data-template="2" aria-haspopup="dialog" aria-label="Preview booking form">Booking form<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></h3>
+     <p>Keep the service, date and preferred time together when you call to confirm a visit.</p>
+     <div class="wf-outcome"><img src="/integrations/fluent-forms/app.webp" width="21" height="21" alt="PloverCRM: ">Bookings <span>·</span> Callback</div>
+    </div>
+   </article>
+   <article class="wf-example" data-kind="news">
+    <div class="wf-art" aria-hidden="true">
+     <div class="wf-paper">
+      <div class="wf-paper-name"><img alt="" src="/assets/11adf2084b76b521ff31.png" width="24" height="24">Join our newsletter</div>
+      <div class="wf-fields"><i></i><i></i><i class="consent"></i></div>
+      <i class="wf-submit"></i>
+     </div>
+     <div class="wf-symbol"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg></div>
+    </div>
+    <div class="wf-about">
+     <h3><button type="button" data-template="3" aria-haspopup="dialog" aria-label="Preview newsletter signup">Newsletter signup<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></h3>
+     <p>Separate subscribers from sales enquiries and keep a record of what they signed up for.</p>
+     <div class="wf-outcome"><img src="/integrations/fluent-forms/app.webp" width="21" height="21" alt="PloverCRM: ">Subscribers <span>·</span> Newsletter</div>
+    </div>
+   </article>
+   <article class="wf-example" data-kind="order">
+    <div class="wf-art" aria-hidden="true">
+     <div class="wf-paper">
+      <div class="wf-paper-name"><img alt="" src="/assets/11adf2084b76b521ff31.png" width="24" height="24">Place an order</div>
+      <div class="wf-fields"><i class="item"></i><i class="half"></i><i class="half"></i><i></i></div>
+      <i class="wf-submit"></i>
+     </div>
+     <div class="wf-symbol"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="16" rx="2.5"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg></div>
+    </div>
+    <div class="wf-about">
+     <h3><button type="button" data-template="4" aria-haspopup="dialog" aria-label="Preview order form">Order form<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></h3>
+     <p>Keep the order number and delivery request with the customer for the next support call.</p>
+     <div class="wf-outcome"><img src="/integrations/fluent-forms/app.webp" width="21" height="21" alt="PloverCRM: ">Customers <span>·</span> Order</div>
+    </div>
+   </article>
+   <article class="wf-example" data-kind="survey">
+    <div class="wf-art" aria-hidden="true">
+     <div class="wf-paper">
+      <div class="wf-paper-name"><img alt="" src="/assets/11adf2084b76b521ff31.png" width="24" height="24">Customer feedback</div>
+      <div class="wf-fields"><div class="wf-rating">★★★★<b>★</b></div><i class="tall"></i></div>
+      <i class="wf-submit"></i>
+     </div>
+     <div class="wf-symbol"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H10l-6 4v-4H3V4a1 1 0 0 1 1-1Z M8 8v.2M16 8v.2M8.5 11.5q3.5 4.5 7 0"/></svg></div>
+    </div>
+    <div class="wf-about">
+     <h3><button type="button" data-template="5" aria-haspopup="dialog" aria-label="Preview survey form">Survey form<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></h3>
+     <p>Save the rating and comments so your team can pick up an issue after a visit.</p>
+     <div class="wf-outcome"><img src="/integrations/fluent-forms/app.webp" width="21" height="21" alt="PloverCRM: ">Support <span>·</span> Feedback</div>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+<section class="wp-block fresh"><div class="wrap record"><div class="wp-heading"><span class="label">Field mapping</span><h2>Keep the answers <em>you’ll need on the call.</em></h2><p>If a customer asks for a boiler service after six, your teammate needs both details. Map the service and preferred time alongside the contact fields in PloverCRM.</p><ul><li>Match the customer’s name, email and phone number</li><li>Map the service dropdown to a custom field</li><li>Keep the preferred callback time on the lead</li></ul></div><button class="art" aria-label="Enlarge Example mapping of WPForms name, email, service and callback fields to a PloverCRM lead"><img loading="lazy" src="/integrations/wpforms/mapping.webp" width="1550" height="1147" alt="Example mapping of WPForms name, email, service and callback fields to a PloverCRM lead"></button></div></section>
+<section class="wp-block"><div class="wrap"><div class="wp-heading"><span class="label">Why connect WPForms</span><h2>From the first enquiry <em>to a booked visit.</em></h2><p>Check which requests still need a call, who sent an estimate and which customers have booked a visit.</p></div><div class="benefits"><article><h3>Your pipeline on your phone</h3><p>Between jobs, open the mobile dashboard to see where sales stand. After a customer accepts an estimate, update the deal stage.</p><button class="art" aria-label="Enlarge PloverCRM dashboard with an example service request progressing from enquiry to booked visit"><img loading="lazy" src="/integrations/wpforms/pipeline.webp" width="1550" height="1147" alt="PloverCRM dashboard with an example service request progressing from enquiry to booked visit"></button></article><article><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M13 2L4 14H11L10 22L20 9H13Z"></path></svg><h3>Automatic lead capture</h3><p>New submissions from connected forms reach PloverCRM without anyone retyping the answers.</p></article><article><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M17 12a5 5 0 1 1-10 0a5 5 0 1 1 10 0M12 12L21 3"></path></svg><h3>Custom fields</h3><p>Save the service, property type or preferred time in fields your team can use.</p></article><article><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10H20V21H4ZM7 10V7a5 5 0 0 1 10 0V10M12 15V17"></path></svg><h3>Lead assignment</h3><p>Give each enquiry an owner so two teammates don’t call the same person.</p></article><article><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9V6H20L16 2M21 15V18H4L8 22"></path></svg><h3>Callback reminders</h3><p>Set a time to call back and keep the reminder with the customer’s request.</p></article></div></div></section><section class="wp-block fresh" id="setup"><div class="wrap"><div class="wp-heading"><span class="label">How it works</span><h2>What happens after <em>someone clicks submit?</em></h2><p>Follow a service request from your WordPress site to a scheduled call.</p></div><div class="route"><article><div><img alt="" src="/assets/11adf2084b76b521ff31.png"></div><h3>1. A customer gets in touch</h3><p>Abigail fills in your WPForms callback form. She selects “Boiler service” and asks you to call after 6 pm.</p></article><article><div><img src="/integrations/fluent-forms/app.webp" alt="PloverCRM"></div><h3>2. PloverCRM records the request</h3><p>The mapped answers appear on the lead. Your team can see the service, phone number and contact preference together.</p></article><article><div><svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M16 8a4 4 0 1 1-8 0a4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0Z"></path></svg></div><h3>3. A teammate follows up</h3><p>The assigned teammate schedules a 6:15 pm call, confirms the job details and records the outcome.</p></article></div></div></section><section class="wp-block ff-alert"><div class="wrap record"><figure><button class="art" aria-label="Enlarge PloverCRM mobile lead and example WPForms callback notification"><img loading="lazy" src="/integrations/wpforms/alert.webp" alt="PloverCRM mobile lead and example WPForms callback notification" width="1550" height="1324"></button><figcaption>PloverCRM mobile app with an example alert and callback time</figcaption></figure><div class="wp-heading"><span class="label">Mobile follow-up</span><h2>Open the request <em>between appointments.</em></h2><p>Your team can check a new WPForms enquiry from the PloverCRM app. If the customer asks for an evening call, set a reminder while the request is still on screen.</p><ul><li>Review the service and contact details</li><li>Call, text or email directly from the lead</li><li>Add a note and set the next reminder</li></ul></div></div></section><section class="wp-block" id="lead-control" aria-labelledby="wf-compare-title">
+  <div class="wrap">
+    <div class="wp-heading">
+      <span class="label">Comparison</span>
+      <h2 id="wf-compare-title">WPForms alone vs. <em>WPForms + PloverCRM</em></h2>
+    </div>
+    <div class="wf-sheet">
+      <table aria-labelledby="wf-compare-title" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">After submission</th>
+            <th id="wf-solo" scope="col" role="columnheader"><span><img src="/assets/11adf2084b76b521ff31.png" alt="" width="32" height="32">WPForms</span></th>
+            <th id="wf-with" scope="col" role="columnheader"><span><img src="/integrations/fluent-forms/app.webp" alt="" width="32" height="32">With PloverCRM</span></th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <th scope="row" role="rowheader" id="wf-entry"><span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 5h16l2 9v5H2v-5zM2 14h6l1.5 2h5l1.5-2h6M12 2v8m-3-3 3 3 3-3"></path></svg>New enquiries</span></th>
+            <td role="cell" headers="wf-entry wf-solo">Email notifications or saved entries, depending on your plan</td>
+            <td role="cell" headers="wf-entry wf-with"><span>A lead with the form answers and sales stage</span></td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader" id="wf-owner"><span><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="9" cy="7" r="4"></circle><path d="M2 21v-2a7 6 0 0 1 12-4m1-4 2.5 2.5L22 9"></path></svg>Owner &amp; reminders</span></th>
+            <td role="cell" headers="wf-owner wf-solo">Notify a teammate by email.</td>
+            <td role="cell" headers="wf-owner wf-with"><span>Assign a lead owner and schedule the next call.</span></td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader" id="wf-source"><span><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="11" cy="13" r="9"></circle><circle cx="11" cy="13" r="4.5"></circle><path d="m11 13 7-7m0 0V2l-4 4v4h4l4-4z"></path></svg>Source &amp; campaign</span></th>
+            <td role="cell" headers="wf-source wf-solo">Check the entry or email for source details.</td>
+            <td role="cell" headers="wf-source wf-with"><span>See the landing page and available campaign details on the lead.</span></td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader" id="wf-contact"><span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6 3h3l2 5-3 3a16 16 0 0 0 5 5l3-3 5 2v3a3 3 0 0 1-3 3C10 21 3 14 3 6a3 3 0 0 1 3-3Z"></path></svg>Mobile follow-up</span></th>
+            <td role="cell" headers="wf-contact wf-solo">Find the number in the notification.</td>
+            <td role="cell" headers="wf-contact wf-with"><span>Call, text or open WhatsApp from the lead.</span></td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader" id="wf-team"><span><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="9" cy="8" r="3.5"></circle><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1m0-15a3.5 3.5 0 0 1 0 6.5M18 14a5 5 0 0 1 4 5v1"></path></svg>Team visibility</span></th>
+            <td role="cell" headers="wf-team wf-solo">Check the entry and email replies.</td>
+            <td role="cell" headers="wf-team wf-with"><span>Review the stage, notes and call history together.</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="wp-block ff-auto"><div class="wrap"><div class="wp-heading"><span class="label">Follow-up workflow</span><h2>Give every callback <em>a time and an owner.</em></h2><p>Use the customer’s answers to choose who should respond, when to call and what to say.</p></div><div class="wp-cards"><article><img loading="lazy" src="/integrations/fluent-forms/message.png" alt=""><h3>Confirm the time</h3><p>Check the time the customer chose in WPForms. Use a saved reply to confirm a specific slot.</p></article><article><img loading="lazy" src="/integrations/fluent-forms/callback.png" alt=""><h3>Set a reminder</h3><p>For an evening request, set a 6:15 pm reminder and include the boiler model if the customer supplied it.</p></article><article><img loading="lazy" src="/integrations/wpforms/assign.webp" alt=""><h3>Assign the right team</h3><p>Route service requests to your service team. Give installation quotes a separate owner so the correct person calls.</p></article></div></div></section><section class="wp-block" id="response-time"><div class="wrap"><div class="wp-heading"><span class="label">Before you go live</span><h2>Test a WPForms submission before launch.</h2><p>Send one test request through the published page. Then check what your team sees.</p></div><div class="wp-cards"><article><b>01</b><h3>Submission</h3><p>Use an email address you control and check the WPForms confirmation.</p></article><article><b>02</b><h3>Lead record</h3><p>Search for that address in PloverCRM and confirm the contact details.</p></article><article><b>03</b><h3>Field mapping</h3><p>Compare the service and callback preference with the answers you entered.</p></article><article><b>04</b><h3>Reminder</h3><p>Assign a teammate and check the callback time on their phone.</p></article></div></div></section><section class="wp-block" id="mobile-access"><div class="wrap"><div class="wp-heading"><span class="label">Access from anywhere</span><h2>Manage every lead from desktop, <em>iPhone or Android.</em></h2><p>Review new WPForms leads from your desk, check a phone number on the road and see who needs a call today.</p></div><div class="wp-phones"><figure><button type="button" aria-label="Enlarge Dashboard at a glance"><img src="/phones/dashboard.png" loading="lazy" width="776" height="1616" alt="PloverCRM mobile dashboard with stages and lead growth"></button><figcaption><h3>Dashboard at a glance</h3><p>Check lead volume and see how your pipeline is moving.</p></figcaption></figure><figure><button type="button" aria-label="Enlarge Every lead, one list"><img src="/phones/leads.png" loading="lazy" width="776" height="1616" alt="Mobile All Leads table with names and stages"></button><figcaption><h3>Every lead, one list</h3><p>Find a contact and check their stage before calling.</p></figcaption></figure><figure><button type="button" aria-label="Enlarge Reminders that stick"><img src="/phones/reminders.png" loading="lazy" width="776" height="1616" alt="PloverCRM lead reminder with a due time"></button><figcaption><h3>Reminders that stick</h3><p>See upcoming callbacks alongside the lead’s details.</p></figcaption></figure></div></div></section><section class="wp-block ff-reply"><div class="wrap record"><div class="wp-heading"><span class="label">Saved replies</span><h2>Make the first reply <em>personal.</em></h2><p>Choose a saved message, then add the service and time from the WPForms request. Here’s an example you could send before the call.</p><blockquote>“Hi Abigail, thanks for getting in touch about your boiler service. I’ll call at 6:15 this evening to arrange a visit. If you have the model number handy, that would help.”</blockquote><a class="pv-pill" href="https://demo.plovercrm.com/">Try the demo →</a></div><button class="art" aria-label="Enlarge PloverCRM message templates and lead contact options"><img loading="lazy" src="/integrations/fluent-forms/reply.png" alt="PloverCRM message templates and lead contact options"></button></div></section><section class="guidebox wrap" id="practical-guide"><span class="label">Practical guide · 20 topics</span><h2>How to connect WPForms to PloverCRM</h2><p class="guide-lead">Start with a live form, match the fields and test the route from a WordPress submission to a callback reminder.</p>
+<label class="chooser">Jump to a topic<select id="topics"><option value="">Choose a topic</option><option value="topic-1">01 · Which WPForms form should you connect first?</option><option value="topic-2">02 · How do you identify the right form in WordPress?</option><option value="topic-3">03 · Where do you connect WPForms in PloverCRM?</option><option value="topic-4">04 · How do WPForms field IDs help with mapping?</option><option value="topic-5">05 · Which address goes in the lead’s email field?</option><option value="topic-6">06 · How do you handle names and phone numbers?</option><option value="topic-7">07 · How do you map a Dropdown field for services?</option><option value="topic-8">08 · Where should you store the best time to call?</option><option value="topic-9">09 · How do you handle a long project description?</option><option value="topic-10">10 · How do you test conditional questions in WPForms?</option><option value="topic-11">11 · What happens when a multi-page form is submitted?</option><option value="topic-12">12 · Can WPForms still send notification emails?</option><option value="topic-13">13 · How do you keep the source page with an enquiry?</option><option value="topic-14">14 · How do you test a repeat enquiry?</option><option value="topic-15">15 · What if WPForms sends an email but no lead appears?</option><option value="topic-16">16 · Why might one submission create two leads?</option><option value="topic-17">17 · How do you assign calls by service?</option><option value="topic-18">18 · How do you record a mobile callback?</option><option value="topic-19">19 · What should you check after copying a WPForms form?</option><option value="topic-20">20 · How do you measure which forms lead to bookings?</option></select></label>
+<details><summary><span class="more">Expand full guide</span><span class="less">Return to scroll view</span></summary></details>
+<div class="reading" tabindex="0" role="region" aria-label="WordPress CRM guide"><div class="lesson"><h3 tabindex="-1" id="topic-1">Which WPForms form should you connect first?</h3><p>Start with the form that needs a human response. A request for a service call is a good first choice because you can check whether a teammate gets the number, knows what the customer wants and has a time to call.</p><p>Visit the published page and note the offer next to the submit button. If it promises a callback today, the person assigned to the lead needs to know about that deadline.</p></div><div class="lesson"><h3 tabindex="-1" id="topic-2">How do you identify the right form in WordPress?</h3><p>Open WPForms in your WordPress dashboard and go to All Forms. Match the form name and ID with the block or shortcode on the page where your customer submits the request.</p><p>If two forms share a name, label them by purpose before you connect them. “Boiler service callback” and “New installation quote” are easier to distinguish than two copies of “Contact us”.</p></div><div class="lesson"><h3 tabindex="-1" id="topic-3">Where do you connect WPForms in PloverCRM?</h3><p>Open Data Sources in PloverCRM, choose the <a href="/integrations/wordpress-forms/">WordPress Forms</a> connection and select WPForms. Find the form you identified in WordPress and review its available fields.</p><p>Map the contact details, save the connection and submit one test enquiry. Search for the test email address in PloverCRM before connecting the next form.</p></div><div class="lesson"><h3 tabindex="-1" id="topic-4">How do WPForms field IDs help with mapping?</h3><p>In the WPForms builder, select an input and look at its Field Options panel. The <a href="https://wpforms.com/developers/how-to-locate-form-id-and-field-id/">field ID</a> helps distinguish two questions that both ask for a name, such as the homeowner and the person who will meet the technician.</p><p>Use different test answers for the two names. Check which value appears as the main contact so the person making the callback knows how to greet the customer.</p></div><div class="lesson"><h3 tabindex="-1" id="topic-5">Which address goes in the lead’s email field?</h3><p>Choose the email input the visitor fills in. The address under Settings and Notifications tells WPForms where to deliver the alert and usually belongs to your business.</p><p>Use an email address you control for a test. Open the CRM record and check the destination of the email action before sending a reply.</p></div><div class="lesson"><h3 tabindex="-1" id="topic-6">How do you handle names and phone numbers?</h3><p>If you collect first and last names separately, check both parts on the lead. Include a surname with a space or a hyphen to see how the full name reads on a phone.</p><p>Try a test phone number with an international prefix. Compare the digits with the original submission, including the country code, before your team starts calling.</p></div><div class="lesson"><h3 tabindex="-1" id="topic-7">How do you map a Dropdown field for services?</h3><p>Choose labels the customer recognises and that the team can interpret quickly. For example, “Annual service” and “Emergency repair” require different responses even if they reach the same office.</p><p>Map the selected answer to a service field on the lead. Test two choices separately and make sure the person opening the record can tell which type of appointment to offer.</p></div><div class="lesson"><h3 tabindex="-1" id="topic-8">Where should you store the best time to call?</h3><p>Map the customer’s preference to a field your team can see while scheduling a reminder. Keep the original answer in the customer’s words, particularly for requests such as “after six on weekdays”.</p><p>Choose an actual date and time for the reminder. If the customer is in another time zone, confirm which local time they mean before promising a slot.</p></div><div class="lesson"><h3 tabindex="-1" id="topic-9">How do you handle a long project description?</h3><p>Try a Paragraph Text field with a detailed message, including line breaks and a measurement. Map it to a field that can hold the full description and check that both the opening and closing sentences arrive.</p><p>Use a short service category for filtering. A teammate can then find all installation enquiries quickly and open a particular record to read the detailed brief.</p></div><div class="lesson"><h3 tabindex="-1" id="topic-10">How do you test conditional questions in WPForms?</h3><p>If you use conditional logic, write down one path for each service. A repair request may reveal a question about a fault code while an installation request asks for a site address.</p><p>Submit both paths with distinct email addresses. Verify that the relevant answers arrive and that an empty hidden question does not obscure the fields the caller needs.</p></div><div class="lesson"><h3 tabindex="-1" id="topic-11">What happens when a multi-page form is submitted?</h3><p>Complete the published form from start to finish. Enter a memorable answer on the first page, such as a project reference, and add a specific contact preference on the last page.</p><p>Check the lead after the final submission. Repeat the test after going back one page to change an answer and verify that the final selection reaches your team.</p></div><div class="lesson"><h3 tabindex="-1" id="topic-12">Can WPForms still send notification emails?</h3><p>Review Settings and <a href="https://wpforms.com/docs/setup-form-notification-wpforms/">Notifications</a> in the WPForms builder. Decide which messages go to your staff and which go to the visitor. Keep a copy of the current wording while you test the connection.</p><p>Check the timing of any PloverCRM replies you enable. A customer who already received a confirmation may only need a second message when someone has chosen a callback time.</p></div><div class="lesson"><h3 tabindex="-1" id="topic-13">How do you keep the source page with an enquiry?</h3><p>A single callback form might appear on three service pages. If your team needs the page address, check which source details are already on the lead and whether you need an additional form field.</p><p>Submit a test from two pages that use the same form. Compare the recorded URLs and any available campaign values before relying on those details in reports.</p></div><div class="lesson"><h3 tabindex="-1" id="topic-14">How do you test a repeat enquiry?</h3><p>Use one test email to request a service, then submit another request with a different message. Check your matching settings and inspect the contact history for the second request.</p><p>Decide what a repeat visit means for your business. Someone asking about a second property may need a separate follow-up even if the contact details are the same.</p></div><div class="lesson"><h3 tabindex="-1" id="topic-15">What if WPForms sends an email but no lead appears?</h3><p>Note the exact submission time, the form ID and the test email address. In PloverCRM, check that the connection is active for the published form and that the email field points to the visitor’s address.</p><p>Look for an existing contact or a filtered lead before trying another submission. If the record is still missing, review the available logs for that time and test again after correcting the mapping.</p></div><div class="lesson"><h3 tabindex="-1" id="topic-16">Why might one submission create two leads?</h3><p>Check whether an older <a href="/integrations/webhooks/">webhook</a> or automation still forwards the same submission. A direct connection and a second forwarding route may both process the same request.</p><p>Submit a unique reference once and compare the records. Check which path preserves the details you need before changing any existing workflow.</p></div><div class="lesson"><h3 tabindex="-1" id="topic-17">How do you assign calls by service?</h3><p>List the services on the WPForms dropdown and identify who should handle each one. A service technician can take maintenance calls while a sales adviser handles new installations.</p><p>Where you use assignment rules, include a fallback for blank answers and new options. Test the fallback with a request that does not fit the usual categories.</p></div><div class="lesson"><h3 tabindex="-1" id="topic-18">How do you record a mobile callback?</h3><p>Open the lead in the PloverCRM mobile app. Review the customer’s message, preferred time and recent activity. After the call, write down what you agreed and who will act next.</p><p>For example, add “Customer will send model number tomorrow morning” and schedule a reminder to check for it. The next teammate can see why the estimate is still pending.</p></div><div class="lesson"><h3 tabindex="-1" id="topic-19">What should you check after copying a WPForms form?</h3><p>A duplicated form can look identical on the page while using a different form ID. Check which copy is embedded, then review the source selection, field mapping and email recipients.</p><p>Test the old page and the new page separately. Compare the lead owner, service answer and confirmation message so an old campaign does not quietly keep routing new requests.</p></div><div class="lesson"><h3 tabindex="-1" id="topic-20">How do you measure which forms lead to bookings?</h3><p>Choose a week and count the genuine enquiries from each form. Exclude internal tests and allow the same time for each group to receive a callback before comparing results.</p><p>If one form brings more enquiries but fewer visits, read a few of the requests. A vague service choice or a missing phone number may explain why the team struggles to book the next step.</p></div></div></section><section class="wp-block" id="faqs"><div class="wrap"><div class="wp-heading"><span class="label">FAQs</span><h2>Questions before <em>you connect.</em></h2><p>Quick answers about WPForms entries, notifications and mobile callbacks.</p></div><div class="wp-faq"><details name="wp-questions"><summary>Do I need to rebuild my WPForms form?</summary><p>You can keep your published form and its design. Select it in PloverCRM, map the relevant fields and submit a test request.</p></details><details name="wp-questions"><summary>Can I keep WPForms email alerts?</summary><p>Yes. Leave your WPForms notifications enabled and make a test submission. Review any CRM replies too, so the customer receives only the messages you intended.</p></details><details name="wp-questions"><summary>Can I map a service or callback preference?</summary><p>Yes. Match the submitted value to an appropriate standard or custom lead field. Verify each dropdown option with a test submission.</p></details><details name="wp-questions"><summary>Will a repeat request create a second lead?</summary><p>That depends on your matching settings. Send two different requests from the same test address and check where the second message appears.</p></details><details name="wp-questions"><summary>What happens to my existing WPForms entries?</summary><p>The connection handles new submissions. If you have older entries available for export, review them for duplicates and test a small <a href="/integrations/csv-import/">CSV import</a> separately.</p></details><details name="wp-questions"><summary>Can I connect a form embedded in a page builder?</summary><p>Yes. If WPForms processes the submission, choose WPForms as the source even when another plugin built the page.</p></details><details name="wp-questions"><summary>Can my team call from the mobile app?</summary><p>Yes. Open the lead on iPhone or Android, review the request and use the contact actions to call or message the customer.</p></details><details name="wp-questions"><summary>How can I check the whole setup?</summary><p>Submit a callback request from the live page with contact details you control. Find it in PloverCRM, check the mapped answers and verify the assigned teammate’s reminder.</p></details></div></div></section><section class="endcap wrap"><span class="label">Get started</span><h2>Connect your first WPForms form.</h2><p>Send a test enquiry and check the lead on your phone.</p><div class="actions"><a class="pv-pill go" href="https://account.plovercrm.com/sign-up">Start 30-Day Free Trial</a><a class="pv-pill" href="https://demo.plovercrm.com/">Try a Demo</a></div><div class="checks"><span>No credit card required</span><span>Built for WordPress</span></div></section></main><footer class="foot wrap"><a class="mark" href="/"><img src="/integrations/fluent-forms/plovercrm.webp" width="110" height="43" alt="PloverCRM"></a><a href="/">Home</a><a href="/integrations/">Integrations</a><a href="/plovercrm-vs-hubspot/">Compare</a><a href="https://plovercrm.com/pricing/">Pricing</a><a href="https://plovercrm.com/docs/">Documentation</a></footer></body></html>

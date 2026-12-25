@@ -1,0 +1,21 @@
+# PloverCRM site pages
+
+The 13 redesigned PloverCRM pages, laid out like the site build. Shared styles, scripts and images sit at the top level and in `assets/`; each page is in its own folder.
+
+## Pages
+
+1. Home: `index.html`
+2. Integrations directory: `integrations/index.html`
+3. Contact Form 7: `integrations/contact-form-7/`
+4. Elementor Forms: `integrations/elementor-forms/`
+5. WPForms: `integrations/wpforms/`
+6. Fluent Forms: `integrations/fluent-forms/`
+7. Gravity Forms: `integrations/gravity-forms/`
+8. WordPress Forms: `integrations/wordpress-forms/`
+9. Meta Lead Ads: `integrations/meta-lead-ads/`
+10. Google Ads Lead Forms: `integrations/google-ads-lead-forms/`
+11. Webhooks: `integrations/webhooks/`
+12. CSV Import: `integrations/csv-import/`
+13. PloverCRM vs HubSpot: `plovercrm-vs-hubspot/`
+
+To view locally, serve the folder with any static server (for example `python3 -m http.server`) and open `http://localhost:8000/`.

@@ -1,0 +1,49 @@
+/* Local to the CF7 integration. Keep the approved shared board and gallery intact. */
+.cf-seven .wf-pair img:first-child{width:24px;height:24px}
+.cf-seven .wf-paper{width:80%;left:10%;padding:17px 19px;min-height:194px}
+.cf-seven .wf-paper-name{margin-bottom:13px}
+.cf-seven .wf-paper-name img{width:20px;height:20px}
+.cf-seven .wf-fields{display:grid;gap:6px}
+.cf-seven .wf-fields code{display:block;color:#29483b;background:#f5f9f6;border:1px solid #e3ede6;width:100%;padding:3px 9px;border-radius:5px;font:500 12px/1.38 ui-monospace,'SFMono-Regular',Consolas,monospace;letter-spacing:-.04em;white-space:nowrap}
+.cf-seven .wf-art .wf-submit{margin-top:9px}
+.cf-seven .wf-symbol{top:70px;right:5%}
+.cf-seven #wf-answers{margin:21px auto 18px;row-gap:10px}
+.cf-seven #wf-answers dd{min-width:0;overflow-wrap:anywhere}
+.cf-seven #cf-tags{border-block:1px solid #dceae1;margin-bottom:17px}
+.cf-seven #cf-tags summary{cursor:pointer;font-size:15px;font-weight:650;color:#08733e;padding-block:13px}
+.cf-seven #cf-tags p{font-size:14px;line-height:1.55;color:#475a52;margin-bottom:11px}
+.cf-seven #cf-tags pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b3223;color:#bef7d9;border-radius:10px;font:13px/1.68 ui-monospace,monospace;padding:15px;user-select:all;margin:0 0 15px}
+.cf-seven #cf-tags code{font:inherit}
+.cf-seven #cf-tags summary:focus-visible,.cf-seven pre:focus-visible{outline:2px solid #00a550;outline-offset:3px}
+.cf-seven #templates .wf-about p{text-wrap:pretty}
+.cf-seven .wf-results,.cf-seven .wf-about{overflow-wrap:anywhere}
+.cf-seven .wp-heading h2,.cf-seven .endcap h2{text-wrap:balance}
+.cf-seven .reading p{overflow-wrap:anywhere}
+.cf-seven .wf-pair img:first-child,.cf-seven .wf-paper-name img,.cf-seven #wf-solo img{border-radius:50%}
+@media(min-width:991px) and (max-width:1120px),(min-width:621px) and (max-width:760px),(max-width:420px){
+ .cf-seven .wf-paper{width:84%;left:6%;padding-inline:13px}
+ .cf-seven .wf-art .wf-paper-name{font-size:14px}
+ .cf-seven .wf-art .wf-symbol{right:3%}
+ .cf-seven .wf-fields code{font-size:11px;padding-inline:6px}
+ .cf-seven .wf-outcome{font-size:13px;gap:5px}
+}
+@media(max-width:620px){
+ .cf-seven .wf-art{height:184px}
+ .cf-seven .wf-symbol{top:56px}
+ .cf-seven .wf-dialog dl{font-size:15px;column-gap:8px}
+ .cf-seven .wf-dialog dl dt{font-size:14px}
+}
+@media(max-width:362px){
+ .cf-seven .wf-paper{left:4%;width:86%}
+ .cf-seven .wf-art .wf-paper-name{font-size:13px}
+ .cf-seven .wf-symbol{width:39px;height:39px}
+ .cf-seven .wf-pair{gap:5px;font-size:13px}
+ .cf-seven #wf-solo span{font-size:13px}
+}
+@media(max-width:390px){
+ .cf-seven .mast{gap:5px;padding-inline:10px 7px}
+ .cf-seven .mast .mark img{width:clamp(70px,21vw,81px)}
+ .cf-seven .mast .go,.cf-seven .mast button{flex:none;white-space:nowrap}
+ .cf-seven .mast .go{padding-inline:10px}
+ .cf-seven .mast button{padding-inline:4px}
+}

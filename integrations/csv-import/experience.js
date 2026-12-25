@@ -1,0 +1,369 @@
+(() => {
+"use strict";
+const examples = [
+ [
+  "contact",
+  "Old CRM export",
+  "crm-export.csv",
+  "Contacts exported from the CRM you used before. The names, emails and companies come over in one file.",
+  "Old CRM",
+  "Imported",
+  "Grace Liu",
+  "Old CRM contact",
+  "Liu Interiors",
+  "Call Grace and ask what has changed since your last project."
+ ],
+ [
+  "quote",
+  "Quote spreadsheet",
+  "quotes.csv",
+  "The sheet your team used to log quote requests. The budget column goes to a custom field.",
+  "Open quotes",
+  "Quote",
+  "Luca Martin",
+  "Open quote from spring",
+  "USD 1,500/mo",
+  "Send Luca a fresh quote this week."
+ ],
+ [
+  "news",
+  "Newsletter list",
+  "subscribers.csv",
+  "Subscribers exported from your email tool. Keep them apart from people who asked for a price.",
+  "Subscribers",
+  "Newsletter",
+  "Mia Chen",
+  "Newsletter subscriber",
+  "March 2026",
+  "Send Mia your spring offer and ask whether she would like a call."
+ ],
+ [
+  "survey",
+  "Trade show list",
+  "trade-show.csv",
+  "Names your team collected at an event. Call them while the show is still fresh.",
+  "Trade show",
+  "Event",
+  "Hannah Price",
+  "Trade show visitor",
+  "Asked about office cleaning",
+  "Call Hannah this week while the show is still fresh."
+ ],
+ [
+  "order",
+  "Past customers",
+  "customers.csv",
+  "Customers exported from your invoicing tool. A good list for a check-in or a repeat offer.",
+  "Past customers",
+  "Customer",
+  "Ethan Ross",
+  "Past customer",
+  "Deep clean, October",
+  "Check in with Ethan and offer a repeat booking."
+ ],
+ [
+  "calendar",
+  "Referral partners",
+  "referrals.csv",
+  "Contacts your team kept by hand. Note who referred each one, so the thank-you goes to the right person.",
+  "Referrals",
+  "Referral",
+  "Noah Patel",
+  "Referral contact",
+  "Grace Liu",
+  "Call Noah, then thank Grace for the referral."
+ ]
+];
+const csvFiles = ["crm-export.csv", "quotes.csv", "subscribers.csv", "trade-show.csv", "customers.csv", "referrals.csv"];
+const $ = (q,root=document) => root.querySelector(q);
+const $$ = (q,root=document) => [...root.querySelectorAll(q)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const small=matchMedia('(max-width: 760px)');
+const help=$('#board-help');
+const stageNames=['New','Contacted','Qualified','Won'];
+const track=$('.wf-track'), tabs=$('.wf-tabs'), status=$('.wf-announcement');
+const reset=$('#wf-reset'),undo=$('#wf-undo');
+const arrow='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
+const grip='<svg class="wf-grip" aria-hidden="true" width="15" height="19" viewBox="0 0 15 19" fill="currentColor">'+[4,9.6].map(x=>[4,9.5,15].map(y=>'<circle cx="'+x+'" cy="'+y+'" r="1.45"/>').join('')).join('')+'</svg>';
+for (const d of $$('.wf-dialog')){
+  $('.wf-close',d).onclick=()=>d.close();
+  d.onclick=event=>{
+    if(event.target===d && !d.querySelector(':hover')) {
+      const r=d.getBoundingClientRect();
+      if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)d.close();
+    }
+  };
+}
+// Original PloverCRM captures, loaded on demand only.
+const shots=[
+ ['022','Lead details'],['018','Changing a lead stage'],['013','Callback reminders'],['015','Activity timeline'],
+ ['016','Logging a conversation'],['006','Message templates'],['026','Matching leads'],['030','Lead search'],
+ ['037','Advanced search'],['024','Add a lead'],['039','Mobile dashboard'],['032','Lead lists'],
+ ['035','Lead growth'],['004','Pipeline stages'],['005','Lead actions'],['008','App appearance']
+];
+const gallery=$('#wf-gallery'),galleryImg=$('[data-slide]',gallery);
+let current=0;
+function show(index){
+  current=(index+shots.length)%shots.length;
+  const [id,label]=shots[current];
+  galleryImg.src=id==='022'?'/wp-tour/ui/mobile-lead.jpeg':'/integrations/wpforms/screens/'+id+'.jpeg';
+  galleryImg.alt='PloverCRM mobile: '+label;
+  $('#gallery-title').textContent=label;
+  $('.wf-pagination span',gallery).textContent=(current+1)+' of '+shots.length;
+}
+$('.wf-preview').onclick=()=>{show(0);gallery.showModal()};
+for(const b of $$('[data-step]',gallery)) b.onclick=()=>show(current+Number(b.dataset.step));
+gallery.onkeydown=e=>{
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+  e.preventDefault();show(current+(e.key==='ArrowRight'?1:-1));
+ }
+};
+let start;
+const photo=$('.wf-photo');
+photo.onpointerdown=e=>{
+  if(!e.isPrimary || e.button!==0)return;
+  start=e.clientX;photo.setPointerCapture(e.pointerId);
+};
+photo.onpointercancel=()=>start=null;
+photo.onpointerup=e=>{
+ if(start!=null&&Math.abs(e.clientX-start)>40)show(current+(e.clientX<start?1:-1));
+ start=null;
+};
+// This board runs on sample records only. Nothing is sent to WordPress.
+const original=[
+ {id:'leo',name:'Leo Grant',form:'Quote',note:'Office cleaning quote',tag:'Past clients',stage:0},
+ {id:'priya',name:'Priya Shah',form:'Event',note:'Trade show visitor',tag:'Trade show',stage:0},
+ {id:'omar',name:'Omar Haddad',form:'Customer',note:'Repeat deep clean',tag:'Past customers',stage:1},
+ {id:'lena',name:'Lena Fischer',form:'Quote',note:'Cleaning quote sent',tag:'Past clients',stage:2},
+ {id:'james',name:'James Carter',form:'Referral',note:'Yearly contract signed',tag:'Referrals',stage:3}
+];
+const shortForms=["CRM", "Quote", "Newsletter", "Event", "Customer", "Referral"];
+const entries=examples.map(([type,title,caption,copy,list,tag,name,note],i)=>({id:type,name,note,tag:list,form:shortForms[i],stage:0}));
+let leads=original.slice(),history=[],active=0;
+const lanes=stageNames.map((name,i)=>{
+ const lane=document.createElement('section');
+ const tab=document.createElement('button');
+ lane.setAttribute('aria-label',name);
+ lane.className='wf-lane';
+ lane.dataset.stage=tab.dataset.stage=i;
+ lane.innerHTML='<h3><i></i>'+name+'<span></span></h3><div class="wf-stack"></div>';
+ tab.type='button';tab.textContent=name;
+ tab.onclick=()=>setActive(i);
+ tabs.append(tab);track.append(lane);
+ return lane;
+});
+const stacks=lanes.map(l=>$('.wf-stack',l));
+function setActive(n){
+ active=Math.max(0,Math.min(n,3));
+ lanes.forEach((lane,i)=>{
+   lane.classList.toggle('wf-active',active===i);
+   tabs.children[i].setAttribute('aria-pressed',String(i===active));
+ });
+}
+function instruction(){
+ help.textContent=small.matches?'Tap a sample lead to advance it, or swipe left or right to change stages.':
+ 'Click a sample lead to move it forward, or drag it to any stage.';
+}
+instruction();
+small.addEventListener('change',instruction);
+const byId=id=>leads.find(l=>l.id===id);
+const buttons=new Map();
+function createLead(lead){
+ const b=document.createElement('button');
+ b.dataset.id=lead.id;b.type='button';b.className='wf-lead';
+ b.innerHTML='<span class="wf-person"><b></b><strong></strong>'+grip+'</span><span class="wf-desc"></span><span class="wf-lead-end"><span class="wf-tag"></span><span class="wf-to">'+arrow+'</span></span>';
+ $('.wf-person b',b).textContent=lead.name.split(' ').map(s=>s[0]).join('');
+ $('.wf-person strong',b).textContent=lead.name;
+ $('.wf-desc',b).textContent=lead.form+' · '+lead.note;
+ $('.wf-tag',b).textContent=lead.tag;
+ b.setAttribute('aria-describedby','board-help');
+ b.onclick=e=>{
+   if(drag || (e.detail && performance.now() < suppressUntil))return;
+   const curr=byId(lead.id).stage;
+   move(lead.id,curr===3?2:curr+1);
+ };
+ b.onkeydown=e=>{
+   if(e.key==='Escape' && drag){stopDrag();return}
+   if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)||drag)return;
+   e.preventDefault();
+   const at=byId(lead.id).stage;
+   move(lead.id,({ArrowLeft:at-1,ArrowRight:at+1,Home:0,End:3})[e.key]);
+ };
+ b.onpointerdown=beginDrag;
+ b.onpointermove=handleDrag;
+ b.onpointerup=endDrag;
+ b.onpointercancel=b.onlostpointercapture=()=>{if(drag?.button===b)stopDrag()};
+ buttons.set(lead.id,b);
+ return b;
+}
+function render(id,animate=true){
+ const previous=new Map();
+ if(animate&&!reduce.matches) for(const b of buttons.values()){
+   if(b.isConnected && b.offsetWidth) previous.set(b,b.getBoundingClientRect());
+ }
+ for(const [key,b] of buttons) if(!byId(key))b.remove();
+ lanes.forEach((lane,i)=>{
+   const group=leads.filter(lead=>lead.stage===i);
+   $('h3 span',lane).textContent=group.length;
+   tabs.children[i].setAttribute('aria-label',stageNames[i]+': '+group.length);
+   const stack=stacks[i];
+   stack.querySelector('.wf-empty')?.remove();
+   group.forEach((lead,j)=>{
+     const b=buttons.get(lead.id)||createLead(lead);
+     if(stack.children[j]!==b)stack.insertBefore(b,stack.children[j]||null);
+     const label=i===3?'Reopen as Qualified':'Move to '+stageNames[i+1];
+     b.setAttribute('aria-label',lead.name+', '+stageNames[i]+'. '+label);
+     b.title=label;
+     $('.wf-to',b).setAttribute('data-next',i===3?'Reopen':stageNames[i+1]);
+   });
+   if(!group.length){
+     const empty=document.createElement('div');empty.className='wf-empty';
+     empty.textContent=small.matches?'No leads in this stage':'Drop a lead here';stack.append(empty);
+   }
+ });
+ undo.disabled=history.length===0;
+ const target=byId(id);
+ setActive(target?target.stage:active);
+ for(const [b,rect] of previous){
+   if(!b.isConnected||!b.offsetWidth)continue;
+   const r=b.getBoundingClientRect(),dx=rect.left-r.left,dy=rect.top-r.top;
+   if(Math.abs(dx)+Math.abs(dy)>1)b.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:310,easing:'cubic-bezier(.2,.74,.2,1)'});
+ }
+ if(target){
+    const b=buttons.get(id);
+    b.focus({preventScroll:true});
+    if(!reduce.matches)b.animate([{boxShadow:'0 0 0 3px #11955078'},{boxShadow:'0 0 0 0 #11955000'}],{duration:860});
+ }
+}
+function saveStep(id){
+ history.push({leads,active,id});
+ if(history.length>50)history.shift();
+}
+function move(id,to){
+ const lead=byId(id);
+ if(!lead||to<0||to>3||lead.stage===to)return;
+ saveStep(id);
+ leads=[{...lead,stage:to},...leads.filter(x=>x.id!==id)];
+ render(id);
+ status.textContent=lead.name+' moved to '+stageNames[to]+'.';
+}
+undo.onclick=()=>{
+ const state=history.pop();if(!state)return;
+ leads=state.leads;active=state.active;
+ render(state.id);
+ if(!byId(state.id))reset.focus({preventScroll:true});
+ status.textContent='Last change undone.';
+};
+reset.onclick=()=>{
+ leads=original.slice();history=[];active=0;render();
+ status.textContent='Sample pipeline reset.';
+};
+// Click or keyboard activation advances a lead. With a pointer, a drag can
+// land on any column. At phone widths horizontal motion is a one-stage swipe.
+let drag=null,suppressUntil=0;
+function beginDrag(e){
+ if(!e.isPrimary||e.button!==0||drag)return;
+ const button=e.currentTarget;
+ drag={pointer:e.pointerId,button,id:button.dataset.id,x:e.clientX,y:e.clientY,start:button.getBoundingClientRect(),mobile:small.matches};
+ button.setPointerCapture(e.pointerId);
+}
+function handleDrag(e){
+ if(!drag||drag.pointer!==e.pointerId)return;
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(!drag.ghost){
+  if(drag.mobile?Math.abs(dx)<10:Math.hypot(dx,dy)<7)return;
+  const ghost=drag.ghost=drag.button.cloneNode(true);
+  ghost.classList.add('wf-dragging');
+  ghost.setAttribute('aria-hidden','true');ghost.tabIndex=-1;
+  ghost.style.width=drag.start.width+'px';
+  document.body.append(ghost);
+  drag.button.classList.add('wf-held');track.classList.add('wf-drag-on');
+ }
+ drag.ghost.style.transform='translate3d('+(drag.start.left+dx)+'px,'+(drag.start.top+(drag.mobile?0:dy))+'px,0) rotate(-3deg)';
+ if(drag.mobile){
+   drag.to=active+(Math.abs(dx)>35?Math.sign(dx):0);
+   [...tabs.children].forEach((t,i)=>t.classList.toggle('wf-target',i===drag.to&&i!==active));
+ }else{
+   drag.to=lanes.findIndex(l=>{
+     const r=l.getBoundingClientRect();
+     return e.clientX>=r.left-6 && e.clientX<=r.right+6 && e.clientY>=r.top-8&&e.clientY<=r.bottom+8;
+   });
+   lanes.forEach((l,i)=>l.classList.toggle('wf-target',i===drag.to));
+ }
+}
+function stopDrag(){
+ if(!drag)return;
+ const d=drag;drag=null;
+ if(d.ghost){
+   d.ghost.remove();d.button.classList.remove('wf-held');
+   suppressUntil=performance.now()+180;
+   track.classList.remove('wf-drag-on');
+   for(const lane of [...lanes,...tabs.children])lane.classList.remove('wf-target');
+ }
+ if(d.button.hasPointerCapture(d.pointer))d.button.releasePointerCapture(d.pointer);
+}
+function endDrag(e){
+ if(!drag || drag.pointer!==e.pointerId)return;
+ const d=drag;
+ if(d.ghost)handleDrag(e);
+ stopDrag();
+ if(d.ghost)move(d.id,d.to);
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')stopDrag()});
+window.addEventListener('blur',stopDrag);
+small.addEventListener('change',()=>{stopDrag();render(null,false)});
+render(null,false);
+// Try a sample form, then take that same record through the pipeline.
+const detail=$('#wf-detail'), use=$('#wf-use');
+const fieldNames=["Company", "Budget", "Signed up", "Notes", "Last order", "Referred by"];
+const snippets=[
+ "Name,Email,Company\nGrace Liu,grace.liu@example.com,Liu Interiors\nBen Ortiz,ben.ortiz@example.com,Ortiz Dental",
+ "Name,Phone,Budget\nLuca Martin,+1 555 0131,USD 1,500/mo\nIvy Shaw,+1 555 0164,USD 900/mo",
+ "Name,Email,Signed up\nMia Chen,mia.chen@example.com,March 2026\nRavi Rao,ravi.rao@example.com,May 2026",
+ "Name,Email,Notes\nHannah Price,hannah.price@example.com,Asked about office cleaning\nKen Ito,ken.ito@example.com,Wants a price list",
+ "Name,Email,Last order\nEthan Ross,ethan.ross@example.com,Deep clean, October\nZoe Kim,zoe.kim@example.com,Window cleaning, June",
+ "Name,Phone,Referred by\nNoah Patel,+1 555 0158,Grace Liu\nAmy Ford,+1 555 0123,Ben Ortiz"
+];
+let example=0;
+for(const button of $$('[data-template]')){
+ button.onclick=()=>{
+   example=Number(button.dataset.template);
+   const [,title,,,list,tag,name,note,answer,follow]=examples[example];
+   $('#form-name').textContent=title;
+   $('#wf-detail .wf-dialog-head small').textContent='Sample rows from '+csvFiles[example];
+   const dl=$('#wf-answers');dl.replaceChildren();
+   $('#cf-tags').open=false;
+   $('#cf-tags code').textContent=snippets[example];
+   for(const [label,value] of [['Name',name],['Email',name.toLowerCase().replaceAll(' ','.')+'@example.com'],['Source',note],...(example===2?[['Phone','+1 202 555 0176']]:[]),[fieldNames[example],answer]]){
+     const key=document.createElement('dt'),val=document.createElement('dd');
+     key.textContent=label;val.textContent=value;dl.append(key,val);
+   }
+   $('.wf-result strong').textContent=list+' · '+tag+' · from '+csvFiles[example];
+   $('.wf-result p').textContent=follow;
+   use.textContent=byId(entries[example].id)?'Find in sample pipeline':'Add to sample pipeline';
+   detail.showModal();detail.scrollTop=0;
+ };
+}
+use.onclick=()=>{
+ detail.close();
+ const lead=entries[example];
+ if(!byId(lead.id)){
+   saveStep(lead.id);
+   leads=[lead,...leads];
+ }
+ render(lead.id);
+ status.textContent=lead.name+' is in '+stageNames[byId(lead.id).stage]+'.';
+ buttons.get(lead.id).scrollIntoView({behavior:reduce.matches?'instant':'smooth',block:'center',inline:'nearest'});
+};
+})();
+
+// Journey timeline: fill the line and show the steps once the section is in view.
+(() => {
+ const list = document.querySelector('.cj-journey');
+ if (!list || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ list.classList.add('cj-wait');
+ const seen = new IntersectionObserver(found => {
+  if (found.some(e => e.isIntersecting)) { list.classList.remove('cj-wait'); seen.disconnect(); }
+ }, { threshold: .25 });
+ seen.observe(list);
+})();
