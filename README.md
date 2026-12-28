@@ -20,5 +20,6 @@ The redesigned PloverCRM pages, laid out like the site build. Shared styles, scr
 14. About: `about/`
 15. Contact: `contact/`
 16. FAQ: `faq/`
+17. Try a demo: `demo/` (the live demo today is at `/try-demo/`; whether this page lives at `/demo/` or `/try-demo/` is still open)
 
 To view locally, serve the folder with any static server (for example `python3 -m http.server`) and open `http://localhost:8000/`.
