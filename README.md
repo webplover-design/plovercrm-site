@@ -18,5 +18,6 @@ The redesigned PloverCRM pages, laid out like the site build. Shared styles, scr
 12. CSV Import: `integrations/csv-import/`
 13. PloverCRM vs HubSpot: `plovercrm-vs-hubspot/`
 14. About: `about/`
+15. Contact: `contact/`
 
 To view locally, serve the folder with any static server (for example `python3 -m http.server`) and open `http://localhost:8000/`.
