@@ -31,5 +31,6 @@ The redesigned PloverCRM pages, laid out like the site build. Shared styles, scr
 25. WordPress lead management: `features/lead-management/`
 26. Forminator: `integrations/forminator/`
 27. MetForm: `integrations/metform/` (the brief pack marks MetForm for a real test before it goes live)
+28. Ninja Forms: `integrations/ninja-forms/`
 
 To view locally, serve the folder with any static server (for example `python3 -m http.server`) and open `http://localhost:8000/`.
