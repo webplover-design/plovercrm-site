@@ -23,5 +23,6 @@ The redesigned PloverCRM pages, laid out like the site build. Shared styles, scr
 17. Try a demo: `demo/` (the live demo today is at `/try-demo/`; whether this page lives at `/demo/` or `/try-demo/` is still open)
 18. PloverCRM vs Groundhogg: `compare/plovercrm-vs-groundhogg/`
 19. Forms and spreadsheets vs CRM: `compare/forms-spreadsheets-vs-crm/`
+20. WordPress CRM vs SaaS CRM: `compare/wordpress-crm-vs-saas-crm/`
 
 To view locally, serve the folder with any static server (for example `python3 -m http.server`) and open `http://localhost:8000/`.
