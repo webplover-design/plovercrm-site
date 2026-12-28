@@ -1,6 +1,6 @@
 # PloverCRM site pages
 
-The 13 redesigned PloverCRM pages, laid out like the site build. Shared styles, scripts and images sit at the top level and in `assets/`; each page is in its own folder.
+The redesigned PloverCRM pages, laid out like the site build. Shared styles, scripts and images sit at the top level and in `assets/`; each page is in its own folder.
 
 ## Pages
 
@@ -17,5 +17,6 @@ The 13 redesigned PloverCRM pages, laid out like the site build. Shared styles, 
 11. Webhooks: `integrations/webhooks/`
 12. CSV Import: `integrations/csv-import/`
 13. PloverCRM vs HubSpot: `plovercrm-vs-hubspot/`
+14. About: `about/`
 
 To view locally, serve the folder with any static server (for example `python3 -m http.server`) and open `http://localhost:8000/`.
