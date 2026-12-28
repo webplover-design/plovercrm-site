@@ -26,5 +26,6 @@ The redesigned PloverCRM pages, laid out like the site build. Shared styles, scr
 20. WordPress CRM vs SaaS CRM: `compare/wordpress-crm-vs-saas-crm/`
 21. Free Zapier alternative for Facebook lead ads: `alternatives/zapier-facebook-lead-ads/` (the brief pack suggests merging this page into the Meta Lead Ads page)
 22. Manage leads from several websites: `features/multiple-websites/`
+23. Mobile lead management: `features/mobile-lead-management/`
 
 To view locally, serve the folder with any static server (for example `python3 -m http.server`) and open `http://localhost:8000/`.
