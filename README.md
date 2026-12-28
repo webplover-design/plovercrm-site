@@ -29,5 +29,6 @@ The redesigned PloverCRM pages, laid out like the site build. Shared styles, scr
 23. Mobile lead management: `features/mobile-lead-management/`
 24. Cookie policy: `cookie-policy/` (draft: 5 "To confirm" items still open; needs legal review before it goes live)
 25. WordPress lead management: `features/lead-management/`
+26. Forminator: `integrations/forminator/`
 
 To view locally, serve the folder with any static server (for example `python3 -m http.server`) and open `http://localhost:8000/`.
