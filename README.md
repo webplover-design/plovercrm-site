@@ -34,5 +34,6 @@ The redesigned PloverCRM pages, laid out like the site build. Shared styles, scr
 28. Ninja Forms: `integrations/ninja-forms/`
 29. SureForms: `integrations/sureforms/` (the brief pack marks SureForms for a real test before it goes live)
 30. tawk.to: `integrations/tawk-to/`
+31. Enhanced conversions for leads: `enhanced-conversions-for-leads/` (before it goes live, check eligibility, permissions and matching data with the product owner)
 
 To view locally, serve the folder with any static server (for example `python3 -m http.server`) and open `http://localhost:8000/`.
