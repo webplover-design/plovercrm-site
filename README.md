@@ -36,5 +36,6 @@ The redesigned PloverCRM pages, laid out like the site build. Shared styles, scr
 30. tawk.to: `integrations/tawk-to/`
 31. Enhanced conversions for leads: `enhanced-conversions-for-leads/` (before it goes live, check eligibility, permissions and matching data with the product owner)
 32. Facebook Lead Ads vs Conversions API: `meta-lead-ads-vs-conversions-api/`
+33. How to manage WordPress leads after a form submission: `manage-wordpress-leads/` (the brief pack suggested merging this into WordPress lead management; kept as its own page by choice)
 
 To view locally, serve the folder with any static server (for example `python3 -m http.server`) and open `http://localhost:8000/`.
