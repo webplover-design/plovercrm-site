@@ -40,5 +40,6 @@ The redesigned PloverCRM pages, laid out like the site build. Shared styles, scr
 34. Route WordPress form leads: `use-cases/route-wordpress-form-leads/`
 35. WordPress agencies (client CRM handover): `solutions/wordpress-agencies/`
 36. Digital marketing agencies: `solutions/digital-marketing-agencies/` (the brief asks for someone who runs ads to check the example campaign before it goes live)
+37. Service businesses: `solutions/service-businesses/` (the brief asks for someone in the trade to check the example before it goes live)
 
 To view locally, serve the folder with any static server (for example `python3 -m http.server`) and open `http://localhost:8000/`.
