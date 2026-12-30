@@ -38,5 +38,6 @@ The redesigned PloverCRM pages, laid out like the site build. Shared styles, scr
 32. Facebook Lead Ads vs Conversions API: `meta-lead-ads-vs-conversions-api/`
 33. How to manage WordPress leads after a form submission: `manage-wordpress-leads/` (the brief pack suggested merging this into WordPress lead management; kept as its own page by choice)
 34. Route WordPress form leads: `use-cases/route-wordpress-form-leads/`
+35. WordPress agencies (client CRM handover): `solutions/wordpress-agencies/`
 
 To view locally, serve the folder with any static server (for example `python3 -m http.server`) and open `http://localhost:8000/`.
